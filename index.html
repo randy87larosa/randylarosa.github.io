@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Randy La Rosa — Senior Odoo Developer</title>
+<meta name="description" content="Senior Odoo Developer · Python · OWL / TypeScript · PostgreSQL · Odoo 14–19. Migraciones, integraciones y reportes avanzados. Disponible para trabajo remoto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Roboto', 'sans-serif'],
+        mono: ['Roboto Mono', 'monospace'],
+      },
+      colors: {
+        odoo: '#714B67',
+        'odoo-deep': '#5C3D54',
+        'odoo-soft': '#8F6F86',
+        teal: '#00A09D',
+        'teal-deep': '#017E7E',
+        ink: '#1A1A2E',
+        slate: '#5B5B6E',
+        cloud: '#F5F4F7',
+        panel: '#FFFFFF',
+        line: '#E4E1EA',
+        lilac: '#EDE7F0',
+      },
+    },
+  },
+};
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #F5F4F7; }
+  .dotgrid {
+    background-image: radial-gradient(rgba(113,75,103,0.10) 1.4px, transparent 1.4px);
+    background-size: 22px 22px;
+  }
+  .hover-lift { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .hover-lift:hover { transform: translateY(-3px); box-shadow: 0 10px 30px -12px rgba(113,75,103,.35); border-color: #714B67; }
+  [data-en] { display: none; }
+  html[lang="en"] [data-es] { display: none; }
+  html[lang="en"] [data-en] { display: inline; }
+  html[lang="en"] [data-en="block"] { display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hover-lift { transition: none; }
+  }
+  .label { font-family: 'Roboto Mono', monospace; font-size: 11px; letter-spacing: .06em; }
+</style>
+</head>
+<body class="font-sans text-ink antialiased selection:bg-teal selection:text-white">
+
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-50 border-b border-line bg-panel/90 backdrop-blur">
+  <nav class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2 font-medium tracking-tight">
+      <span class="w-2.5 h-2.5 rounded-full bg-odoo"></span>
+      randy<span class="text-odoo">.</span>larosa
+    </a>
+    <div class="flex items-center gap-6">
+      <div class="hidden sm:flex items-center gap-6 label text-slate">
+        <a href="#stack" class="hover:text-odoo transition"><span data-es>STACK</span><span data-en>STACK</span></a>
+        <a href="#work" class="hover:text-odoo transition"><span data-es>PROYECTOS</span><span data-en>WORK</span></a>
+        <a href="#migration" class="hover:text-odoo transition"><span data-es>MIGRACIONES</span><span data-en>MIGRATIONS</span></a>
+        <a href="#contact" class="hover:text-odoo transition"><span data-es>CONTACTO</span><span data-en>CONTACT</span></a>
+      </div>
+      <button id="lang" class="label border border-line rounded px-2.5 py-1 hover:border-odoo hover:text-odoo transition">
+        ES / EN
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="top" class="dotgrid relative pt-32 pb-20 border-b border-line bg-panel">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="flex items-center gap-2 mb-6 flex-wrap">
+      <span class="w-2 h-2 rounded-full bg-teal animate-pulse"></span>
+      <span class="label text-teal-deep font-medium">
+        <span data-es>DISPONIBLE · REMOTO</span><span data-en>AVAILABLE · REMOTE</span>
+      </span>
+      <span class="label text-slate">· Odoo 14 → 19</span>
+    </div>
+
+    <h1 class="text-4xl sm:text-6xl font-700 leading-[1.05] tracking-tight max-w-3xl">
+      Randy La Rosa
+    </h1>
+    <p class="text-2xl sm:text-3xl text-odoo font-500 mt-2">
+      Senior Odoo Developer
+    </p>
+
+    <p class="text-slate text-lg leading-relaxed mt-6 max-w-2xl">
+      <span data-es>Desarrollador Odoo con experiencia técnica y funcional en proyectos empresariales internacionales. Backend en Python, frontend en OWL/TypeScript, sobre PostgreSQL y Odoo.sh. Énfasis en calidad, mantenibilidad y comprensión real del negocio.</span>
+      <span data-en="block">Odoo developer with both technical and functional experience on international enterprise projects. Python backend, OWL/TypeScript frontend, on PostgreSQL and Odoo.sh. Focused on quality, maintainability and real business understanding.</span>
+    </p>
+
+    <div class="flex flex-wrap gap-3 mt-8">
+      <a href="#contact" class="text-sm bg-odoo text-white font-500 px-5 py-2.5 rounded-md hover:bg-odoo-deep transition">
+        <span data-es>Contactarme</span><span data-en>Get in touch</span>
+      </a>
+      <a id="cv-btn" href="#" download class="text-sm bg-teal text-white font-500 px-5 py-2.5 rounded-md hover:bg-teal-deep transition inline-flex items-center gap-2">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-es>Descargar CV</span><span data-en>Download CV</span>
+      </a>
+      <a href="#work" class="text-sm border border-line px-5 py-2.5 rounded-md hover:border-odoo transition">
+        <span data-es>Ver proyectos →</span><span data-en>View work →</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-px mt-14 border border-line rounded-lg overflow-hidden bg-line">
+      <div class="bg-panel p-5">
+        <div class="text-3xl font-700 text-odoo">14–19</div>
+        <div class="label text-slate mt-1"><span data-es>VERSIONES ODOO</span><span data-en>ODOO VERSIONS</span></div>
+      </div>
+      <div class="bg-panel p-5">
+        <div class="text-3xl font-700 text-odoo">10</div>
+        <div class="label text-slate mt-1"><span data-es>CASOS DE ESTUDIO</span><span data-en>CASE STUDIES</span></div>
+      </div>
+      <div class="bg-panel p-5">
+        <div class="text-3xl font-700 text-odoo">4</div>
+        <div class="label text-slate mt-1"><span data-es>PAÍSES</span><span data-en>COUNTRIES</span></div>
+      </div>
+      <div class="bg-panel p-5">
+        <div class="text-3xl font-700 text-odoo">Py · TS</div>
+        <div class="label text-slate mt-1"><span data-es>BACKEND + OWL</span><span data-en>BACKEND + OWL</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIDENTIALITY NOTICE -->
+<section class="bg-lilac border-b border-line">
+  <div class="max-w-5xl mx-auto px-6 py-5 flex items-start gap-3">
+    <svg class="shrink-0 mt-0.5 text-odoo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <p class="text-sm text-odoo-deep leading-relaxed">
+      <span data-es><strong>Nota de confidencialidad.</strong> No puedo mostrar capturas de pantalla ni enlaces reales a los sistemas desarrollados: son propiedad de los clientes. Los proyectos se presentan como casos de estudio y los ejemplos de código son versiones reducidas, anonimizadas o demostrativas.</span>
+      <span data-en="block"><strong>Confidentiality notice.</strong> I can't show screenshots or live links to the systems I built: they are client-owned. Projects are presented as case studies, and code samples are reduced, anonymized or demonstrative versions.</span>
+    </p>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack" class="py-20 border-b border-line">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="label text-teal-deep mb-3">// STACK</div>
+    <h2 class="text-3xl font-700 mb-10">
+      <span data-es>Stack técnico</span><span data-en>Technical stack</span>
+    </h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="border border-line rounded-lg p-6 bg-panel">
+        <h3 class="font-500 text-lg mb-4 text-odoo">Backend</h3>
+        <ul class="space-y-2 font-mono text-sm text-slate">
+          <li>Python 3 · Odoo ORM</li>
+          <li>Computed fields · constraints</li>
+          <li>Wizards · onchange · services</li>
+          <li>Seguridad: access, record rules</li>
+          <li>Crons y procesos automatizados</li>
+        </ul>
+      </div>
+      <div class="border border-line rounded-lg p-6 bg-panel">
+        <h3 class="font-500 text-lg mb-4 text-odoo">Frontend</h3>
+        <ul class="space-y-2 font-mono text-sm text-slate">
+          <li>OWL Components</li>
+          <li>TypeScript</li>
+          <li>XML templates · QWeb</li>
+          <li>Client actions</li>
+          <li>Assets backend / website</li>
+        </ul>
+      </div>
+      <div class="border border-line rounded-lg p-6 bg-panel">
+        <h3 class="font-500 text-lg mb-4 text-odoo">Base de datos</h3>
+        <ul class="space-y-2 font-mono text-sm text-slate">
+          <li>PostgreSQL</li>
+          <li>Índices en campos críticos</li>
+          <li>Análisis de consultas lentas</li>
+          <li><code>read_group</code> y agrupaciones</li>
+        </ul>
+      </div>
+      <div class="border border-line rounded-lg p-6 bg-panel">
+        <h3 class="font-500 text-lg mb-4 text-odoo">DevOps</h3>
+        <ul class="space-y-2 font-mono text-sm text-slate">
+          <li>Odoo.sh · GitHub</li>
+          <li>Branching feature/fix/release</li>
+          <li>Staging y testing funcional</li>
+          <li>Logs · trazas · rollback</li>
+        </ul>
+      </div>
+      <div class="border border-line rounded-lg p-6 bg-panel">
+        <h3 class="font-500 text-lg mb-4 text-odoo">Integraciones</h3>
+        <ul class="space-y-2 font-mono text-sm text-slate">
+          <li>APIs REST</li>
+          <li>Payloads XML / JSON</li>
+          <li>Integraciones fiscales</li>
+          <li>Google Merchant Center</li>
+          <li>Servicios de validación externos</li>
+        </ul>
+      </div>
+      <div class="border border-line rounded-lg p-6 bg-panel">
+        <h3 class="font-500 text-lg mb-4 text-odoo">Entornos</h3>
+        <ul class="space-y-2 font-mono text-sm text-slate">
+          <li>Multi-compañía</li>
+          <li><span data-es>Migración de cualquier BD a cualquier versión superior</span><span data-en>Migration of any DB to any higher version</span></li>
+          <li>POS online / offline</li>
+          <li>Reportes financieros</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="py-20 border-b border-line bg-panel">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="label text-teal-deep mb-3">// PROYECTOS</div>
+    <h2 class="text-3xl font-700 mb-3">
+      <span data-es>Proyectos destacados</span><span data-en>Selected work</span>
+    </h2>
+    <p class="text-slate mb-10 max-w-2xl">
+      <span data-es>Casos de estudio en cuatro países —Costa Rica, Gibraltar, España y otros mercados— que cubren contabilidad, POS, logística, eLearning, website, integraciones y frontend OWL. Sin capturas ni enlaces: el software pertenece a los clientes.</span>
+      <span data-en="block">Case studies across four countries —Costa Rica, Gibraltar, Spain and other markets— spanning accounting, POS, logistics, eLearning, website, integrations and OWL frontend. No screenshots or links: the software is client-owned.</span>
+    </p>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+
+      <!-- OSG Gibraltar -->
+      <article class="border border-line rounded-lg p-6 bg-cloud hover-lift">
+        <div class="flex justify-between items-start mb-3 gap-3">
+          <h3 class="font-500 text-lg leading-tight">OSG Security</h3>
+          <span class="label text-odoo border border-odoo/30 bg-lilac rounded px-2 py-0.5 whitespace-nowrap">GIBRALTAR · v18</span>
+        </div>
+        <p class="text-slate text-sm leading-relaxed">
+          <span data-es>Sistema de gestión y captura de información de sistemas de alarmas para una empresa de seguridad de bancos y cajeros. Captura los datos, los clasifica y genera reportes. Construido con modelos a medida y salida QWeb/PDF.</span>
+          <span data-en="block">Management and data-capture system for alarm systems, built for a firm securing banks and ATMs. It captures data, classifies it and generates reports. Built with custom models and QWeb/PDF output.</span>
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1"><span data-es>Modelos a medida</span><span data-en>Custom models</span></span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">QWeb / PDF</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1"><span data-es>Reportes</span><span data-en>Reporting</span></span>
+        </div>
+      </article>
+
+      <!-- IEF España -->
+      <article class="border border-line rounded-lg p-6 bg-cloud hover-lift">
+        <div class="flex justify-between items-start mb-3 gap-3">
+          <h3 class="font-500 text-lg leading-tight">IEF · <span class="text-slate font-400 text-base">ief.org</span></h3>
+          <span class="label text-odoo border border-odoo/30 bg-lilac rounded px-2 py-0.5 whitespace-nowrap">ESPAÑA · v16→18</span>
+        </div>
+        <p class="text-slate text-sm leading-relaxed">
+          <span data-es>Plataforma de gestión de formación para una empresa de cursos: catálogo de cursos, planificación de ediciones, clases, estudiantes y evaluaciones. Módulos a medida con Website/Portal. Originalmente en v16 y migrado posteriormente a v18.</span>
+          <span data-en="block">Training-management platform for a courses company: course catalog, edition planning, classes, students and assessments. Custom modules with Website/Portal. Originally on v16, later migrated to v18.</span>
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1"><span data-es>Modelos a medida</span><span data-en>Custom models</span></span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Website / Portal</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">v16 → v18</span>
+        </div>
+      </article>
+
+      <!-- RESA Expo España -->
+      <article class="border border-line rounded-lg p-6 bg-cloud hover-lift">
+        <div class="flex justify-between items-start mb-3 gap-3">
+          <h3 class="font-500 text-lg leading-tight">RESA Expo</h3>
+          <span class="label text-odoo border border-odoo/30 bg-lilac rounded px-2 py-0.5 whitespace-nowrap">ESPAÑA · v19</span>
+        </div>
+        <p class="text-slate text-sm leading-relaxed">
+          <span data-es>Sistema de logística para controlar el traslado completo de mercancías, junto con un módulo de gestión de precios diferenciados. Desarrollado sobre Odoo 19.</span>
+          <span data-en="block">Logistics system to track the full movement of goods, plus a differentiated-pricing management module. Built on Odoo 19.</span>
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1"><span data-es>Logística</span><span data-en>Logistics</span></span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Inventory</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Pricelists</span>
+        </div>
+      </article>
+
+      <!-- FAE CR -->
+      <article class="border border-line rounded-lg p-6 bg-cloud hover-lift">
+        <div class="flex justify-between items-start mb-3 gap-3">
+          <h3 class="font-500 text-lg leading-tight"><span data-es>Facturación Electrónica</span><span data-en="block">Electronic Invoicing</span></h3>
+          <span class="label text-teal-deep border border-teal/30 bg-teal/10 rounded px-2 py-0.5 whitespace-nowrap">COSTA RICA</span>
+        </div>
+        <p class="text-slate text-sm leading-relaxed">
+          <span data-es>Capa EDI sobre <code>account.move</code> para generar, validar, enviar y consultar documentos fiscales: XML, estados asíncronos, documentos relacionados, pagos parciales y trazabilidad en chatter.</span>
+          <span data-en="block">EDI layer over <code>account.move</code> to generate, validate, send and query tax documents: XML, async states, related documents, partial payments and chatter traceability.</span>
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Accounting</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">XML</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Multi-company</span>
+        </div>
+      </article>
+
+      <!-- POS -->
+      <article class="border border-line rounded-lg p-6 bg-cloud hover-lift">
+        <div class="flex justify-between items-start mb-3 gap-3">
+          <h3 class="font-500 text-lg leading-tight"><span data-es>POS Kiosko con stock centralizado</span><span data-en="block">POS Kiosk with central stock</span></h3>
+          <span class="label text-teal-deep border border-teal/30 bg-teal/10 rounded px-2 py-0.5 whitespace-nowrap">POS</span>
+        </div>
+        <p class="text-slate text-sm leading-relaxed">
+          <span data-es>Flujo POS para kioskos sin inventario propio: cada venta genera compra, venta intercompañía y pickings hacia/desde una compañía central, con trazabilidad por lote y reversión en devoluciones.</span>
+          <span data-en="block">POS flow for kiosks without their own inventory: each sale generates a purchase, an intercompany sale and pickings to/from a central company, with lot traceability and reversal on returns.</span>
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Point of Sale</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Inventory</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Intercompany</span>
+        </div>
+      </article>
+
+      <!-- P&L -->
+      <article class="border border-line rounded-lg p-6 bg-cloud hover-lift">
+        <div class="flex justify-between items-start mb-3 gap-3">
+          <h3 class="font-500 text-lg leading-tight"><span data-es>Reporte financiero P&amp;L personalizado</span><span data-en="block">Custom P&amp;L financial report</span></h3>
+          <span class="label text-teal-deep border border-teal/30 bg-teal/10 rounded px-2 py-0.5 whitespace-nowrap">REPORT</span>
+        </div>
+        <p class="text-slate text-sm leading-relaxed">
+          <span data-es>Personalización del motor de reportes financieros: agrupaciones contables, líneas de total por grupo, comparación por períodos y normalización de columnas con valores <code>None</code>/cero.</span>
+          <span data-en="block">Customization of the financial reporting engine: accounting groupings, per-group total lines, period comparison and column normalization handling <code>None</code>/zero values.</span>
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Account Reports</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Python</span>
+        </div>
+      </article>
+
+      <!-- Auctions -->
+      <article class="border border-line rounded-lg p-6 bg-cloud hover-lift">
+        <div class="flex justify-between items-start mb-3 gap-3">
+          <h3 class="font-500 text-lg leading-tight"><span data-es>Website de subastas de vehículos</span><span data-en="block">Vehicle auction website</span></h3>
+          <span class="label text-teal-deep border border-teal/30 bg-teal/10 rounded px-2 py-0.5 whitespace-nowrap">WEBSITE</span>
+        </div>
+        <p class="text-slate text-sm leading-relaxed">
+          <span data-es>Plataforma de subastas sobre Odoo Website: modelos de subasta/vehículo/oferta, controladores y formularios públicos, vistas portal, slugs limpios y flujo de mejor oferta.</span>
+          <span data-en="block">Auction platform on Odoo Website: auction/vehicle/bid models, public controllers and forms, portal views, clean slugs and a best-offer flow.</span>
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Website</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Portal</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Controllers</span>
+        </div>
+      </article>
+
+      <!-- Google Merchant -->
+      <article class="border border-line rounded-lg p-6 bg-cloud hover-lift">
+        <div class="flex justify-between items-start mb-3 gap-3">
+          <h3 class="font-500 text-lg leading-tight"><span data-es>Conector Google Merchant Center</span><span data-en="block">Google Merchant Center connector</span></h3>
+          <span class="label text-teal-deep border border-teal/30 bg-teal/10 rounded px-2 py-0.5 whitespace-nowrap">API</span>
+        </div>
+        <p class="text-slate text-sm leading-relaxed">
+          <span data-es>Sincronización de productos Odoo → Google Merchant Center: extensión de <code>product.template</code>, payloads JSON, validación de imágenes públicas, cron e idempotencia entre creados y actualizados.</span>
+          <span data-en="block">Product sync Odoo → Google Merchant Center: <code>product.template</code> extension, JSON payloads, public-image validation, cron and idempotency between created and updated items.</span>
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">REST API</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">eCommerce</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Cron</span>
+        </div>
+      </article>
+
+      <!-- Survey -->
+      <article class="border border-line rounded-lg p-6 bg-cloud hover-lift">
+        <div class="flex justify-between items-start mb-3 gap-3">
+          <h3 class="font-500 text-lg leading-tight"><span data-es>Extensiones de Odoo Survey</span><span data-en="block">Odoo Survey extensions</span></h3>
+          <span class="label text-teal-deep border border-teal/30 bg-teal/10 rounded px-2 py-0.5 whitespace-nowrap">SURVEY</span>
+        </div>
+        <p class="text-slate text-sm leading-relaxed">
+          <span data-es>Nuevos tipos de respuesta sobre Survey: selección de empleado, firma digital en la última página, multi-upload de imágenes e impresión PDF, sin romper el submit estándar.</span>
+          <span data-en="block">New answer types on Survey: employee selection, digital signature on the last page, multi-image upload and PDF printing, without breaking the standard submit.</span>
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Survey</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Attachments</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">QWeb</span>
+        </div>
+      </article>
+
+      <!-- Discuss -->
+      <article class="border border-line rounded-lg p-6 bg-cloud hover-lift sm:col-span-2">
+        <div class="flex justify-between items-start mb-3 gap-3">
+          <h3 class="font-500 text-lg leading-tight">Discuss Plus / OWL Frontend</h3>
+          <span class="label text-teal-deep border border-teal/30 bg-teal/10 rounded px-2 py-0.5 whitespace-nowrap">OWL</span>
+        </div>
+        <p class="text-slate text-sm leading-relaxed max-w-2xl">
+          <span data-es>Experiencia tipo Discuss personalizada con componentes OWL: client action propia, sidebar extendida, categorías, búsqueda rápida de canales y botones adicionales en el composer, heredando templates del módulo Mail sin conflictos.</span>
+          <span data-en="block">Custom Discuss-like experience with OWL components: own client action, extended sidebar, categories, quick channel search and extra composer buttons, inheriting Mail templates without conflicts.</span>
+        </p>
+        <div class="flex flex-wrap gap-2 mt-4">
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">OWL</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Mail / Discuss</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">Client actions</span>
+          <span class="label text-slate bg-panel border border-line rounded px-2 py-1">JS assets</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- MIGRATION -->
+<section id="migration" class="py-20 border-b border-line">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="label text-teal-deep mb-3">// MIGRACIONES</div>
+    <h2 class="text-3xl font-700 mb-3">
+      <span data-es>Experiencia en migraciones</span><span data-en>Migration experience</span>
+    </h2>
+    <p class="text-slate mb-8 max-w-3xl leading-relaxed">
+      <span data-es>Migro bases de datos y desarrollos personalizados desde <strong>cualquier versión de Odoo hacia cualquier versión superior</strong> —no solo el salto a la última—, incluyendo saltos de varias versiones a la vez (por ejemplo de la 14 directo a la 18, o de la 16 a la 19). El proceso abarca tanto el código del módulo como los datos en PostgreSQL, preservando integridad referencial e historial transaccional.</span>
+      <span data-en="block">I migrate databases and custom developments from <strong>any Odoo version to any higher version</strong> —not just the jump to the latest— including multi-version jumps at once (e.g. 14 straight to 18, or 16 to 19). The process covers both module code and PostgreSQL data, preserving referential integrity and transactional history.</span>
+    </p>
+
+    <!-- highlight banner -->
+    <div class="border border-odoo/25 bg-lilac rounded-lg p-5 mb-10 flex items-center gap-4 flex-wrap">
+      <span class="label text-odoo font-medium"><span data-es>RANGO</span><span data-en>RANGE</span></span>
+      <div class="flex items-center gap-2 font-mono text-sm text-odoo-deep flex-wrap">
+        <span class="bg-panel border border-line rounded px-2 py-1">v14</span>
+        <span>·</span><span class="bg-panel border border-line rounded px-2 py-1">v15</span>
+        <span>·</span><span class="bg-panel border border-line rounded px-2 py-1">v16</span>
+        <span>·</span><span class="bg-panel border border-line rounded px-2 py-1">v17</span>
+        <span>·</span><span class="bg-panel border border-line rounded px-2 py-1">v18</span>
+        <span class="text-teal-deep font-medium">→</span>
+        <span class="bg-teal/10 border border-teal/30 rounded px-2 py-1 text-teal-deep">v19</span>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="border border-line rounded-lg p-6 bg-panel">
+        <h3 class="font-500 text-lg mb-4 text-odoo">
+          <span data-es>Áreas migradas</span><span data-en>Migrated areas</span>
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="label text-slate bg-cloud border border-line rounded px-2 py-1"><span data-es>Modelos</span><span data-en>Models</span></span>
+          <span class="label text-slate bg-cloud border border-line rounded px-2 py-1"><span data-es>Vistas XML</span><span data-en>XML views</span></span>
+          <span class="label text-slate bg-cloud border border-line rounded px-2 py-1"><span data-es>Seguridad</span><span data-en>Security</span></span>
+          <span class="label text-slate bg-cloud border border-line rounded px-2 py-1">QWeb</span>
+          <span class="label text-slate bg-cloud border border-line rounded px-2 py-1"><span data-es>Reportes contables</span><span data-en>Account reports</span></span>
+          <span class="label text-slate bg-cloud border border-line rounded px-2 py-1">POS</span>
+          <span class="label text-slate bg-cloud border border-line rounded px-2 py-1">OWL</span>
+          <span class="label text-slate bg-cloud border border-line rounded px-2 py-1">Controllers</span>
+          <span class="label text-slate bg-cloud border border-line rounded px-2 py-1"><span data-es>Integraciones</span><span data-en>Integrations</span></span>
+          <span class="label text-slate bg-cloud border border-line rounded px-2 py-1"><span data-es>Datos + scripts</span><span data-en>Data + scripts</span></span>
+        </div>
+      </div>
+      <div class="border border-line rounded-lg p-6 bg-panel">
+        <h3 class="font-500 text-lg mb-4 text-odoo">
+          <span data-es>Cómo trabajo una migración</span><span data-en>How I run a migration</span>
+        </h3>
+        <ol class="space-y-2 text-sm text-slate leading-relaxed list-none">
+          <li class="flex gap-2"><span class="text-teal font-mono">1.</span> <span><span data-es>Auditoría de módulos, dependencias y deuda técnica</span><span data-en>Audit of modules, dependencies and technical debt</span></span></li>
+          <li class="flex gap-2"><span class="text-teal font-mono">2.</span> <span><span data-es>Adaptación de código Python, XML y assets OWL</span><span data-en>Adapting Python, XML and OWL assets</span></span></li>
+          <li class="flex gap-2"><span class="text-teal font-mono">3.</span> <span><span data-es>Scripts de migración de datos en PostgreSQL</span><span data-en>PostgreSQL data-migration scripts</span></span></li>
+          <li class="flex gap-2"><span class="text-teal font-mono">4.</span> <span><span data-es>Pruebas funcionales por flujo crítico</span><span data-en>Functional testing of critical flows</span></span></li>
+          <li class="flex gap-2"><span class="text-teal font-mono">5.</span> <span><span data-es>Validación de rendimiento y consistencia</span><span data-en>Performance and consistency validation</span></span></li>
+        </ol>
+      </div>
+      <div class="border border-line rounded-lg p-6 bg-panel">
+        <h3 class="font-500 text-lg mb-4 text-odoo">
+          <span data-es>Retos que resuelvo</span><span data-en>Challenges I handle</span>
+        </h3>
+        <ul class="space-y-2 text-sm text-slate leading-relaxed">
+          <li class="flex gap-2"><span class="text-teal">▸</span> <span><span data-es>Métodos estándar renombrados o eliminados</span><span data-en>Renamed or removed standard methods</span></span></li>
+          <li class="flex gap-2"><span class="text-teal">▸</span> <span><span data-es>Cambios en reportes financieros</span><span data-en>Changes in financial reports</span></span></li>
+          <li class="flex gap-2"><span class="text-teal">▸</span> <span><span data-es>Cambios en POS y frontend OWL</span><span data-en>POS and OWL frontend changes</span></span></li>
+          <li class="flex gap-2"><span class="text-teal">▸</span> <span><span data-es>Campos obsoletos o reubicados en la BD</span><span data-en>Obsolete or relocated DB fields</span></span></li>
+          <li class="flex gap-2"><span class="text-teal">▸</span> <span><span data-es>Localizaciones personalizadas incompatibles</span><span data-en>Incompatible custom localizations</span></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="text-slate text-sm mt-8 max-w-3xl leading-relaxed border-l-2 border-teal pl-4">
+      <span data-es><strong>Ejemplo real:</strong> la plataforma de formación de IEF (ief.org) nació en Odoo 16 y fue migrada posteriormente a Odoo 18, conservando cursos, ediciones, estudiantes y evaluaciones sin pérdida de datos.</span>
+      <span data-en="block"><strong>Real example:</strong> IEF's training platform (ief.org) started on Odoo 16 and was later migrated to Odoo 18, preserving courses, editions, students and assessments with no data loss.</span>
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 bg-odoo dotgrid relative">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center">
+      <div class="label text-white/70 mb-3">// CONTACTO</div>
+      <h2 class="text-3xl sm:text-4xl font-700 mb-4 text-white">
+        <span data-es>Abierto a oportunidades remotas</span>
+        <span data-en="block">Open to remote opportunities</span>
+      </h2>
+      <p class="text-white/80 max-w-xl mx-auto mb-8">
+        <span data-es>Roles de Senior Odoo Developer. Hablemos de tu proyecto.</span>
+        <span data-en="block">Senior Odoo Developer roles. Let's talk about your project.</span>
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="https://www.linkedin.com/in/randy-la-rosa-56789b20a/" target="_blank" rel="noopener" class="text-sm bg-teal text-white font-500 px-5 py-2.5 rounded-md hover:bg-teal-deep transition">LinkedIn</a>
+        <a href="https://github.com/randylarosa87" target="_blank" rel="noopener" class="text-sm bg-white text-odoo font-500 px-5 py-2.5 rounded-md hover:bg-cloud transition">GitHub · @randylarosa87</a>
+        <a id="cv-btn-2" href="#" download class="text-sm border border-white/40 text-white px-5 py-2.5 rounded-md hover:bg-white/10 transition inline-flex items-center gap-2">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-es>Descargar CV</span><span data-en>Download CV</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-line py-8 bg-panel">
+  <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-3 font-mono text-xs text-slate">
+    <span>© <span id="year"></span> Randy La Rosa</span>
+    <span>Senior Odoo Developer</span>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('lang');
+  btn.addEventListener('click', () => {
+    const html = document.documentElement;
+    const next = html.lang === 'es' ? 'en' : 'es';
+    html.lang = next;
+    try { localStorage.setItem('lang', next); } catch(e) {}
+  });
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved) document.documentElement.lang = saved;
+  } catch(e) {}
+
+  const CV_PATH = 'assets/CV-Randy-La-Rosa.pdf';
+  document.querySelectorAll('#cv-btn, #cv-btn-2').forEach(el => {
+    el.setAttribute('href', CV_PATH);
+    el.addEventListener('click', (e) => {
+      fetch(CV_PATH, { method: 'HEAD' }).then(r => {
+        if (!r.ok) {
+          e.preventDefault();
+          const msg = document.documentElement.lang === 'en'
+            ? 'CV not uploaded yet. Add assets/CV-Randy-La-Rosa.pdf to the repo.'
+            : 'El CV aún no está subido. Agrega assets/CV-Randy-La-Rosa.pdf al repo.';
+          alert(msg);
+        }
+      }).catch(() => {});
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
